@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Quiz Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+        }
+
+        /* Topbar */
+        .topbar {
+            background: #222;
+            color: white;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .logout {
+            background: red;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Sidebar (SMALL) */
+        .sidebar {
+            width: 160px;
+            height: 100vh;
+            background: #333;
+            color: white;
+            position: fixed;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .sidebar a:hover {
+            background: #575757;
+        }
+
+        /* Main */
+        .main {
+            margin-left: 160px;
+            padding: 20px;
+        }
+
+        .card {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .quiz-btn {
+            width: 220px;
+            padding: 10px;
+            margin: 10px 0;
+            border: none;
+            color: white;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Topbar -->
+<div class="topbar">
+    <h2 id="title">Welcome to Quiz Competition System</h2>
+    <button class="logout" onclick="logout()">Logout</button>
+</div>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <a onclick="showHome()">Home</a>  
+    <a onclick="showStudents()">Students</a>
+    <a onclick="showQuiz()">Quiz</a>
+    <a onclick="showResult()">Result</a>
+    <a onclick="goAbout()">About Us</a>
+</div>
+
+<!-- Main -->
+<div class="main" id="content"></div>
+<script>
+function showHome() {
+
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    document.querySelector(".sidebar").style.display = "block";
+    document.querySelector(".main").style.marginLeft = "160px";
+    document.getElementById("title").style.display = "block";
+
+    let html = `
+    <h2>Welcome 👋</h2>
+
+    <div class="card" style="background:#6c5ce7">
+        📚 Total Students: ${students.length}
+    </div>
+
+    <div class="card" style="background:#00b894">
+        📝 Available Quiz: 4 Subjects
+    </div>
+
+    <div class="card" style="background:#fdcb6e;color:black">
+        🎯 Each Question: 2 Marks
+    </div>
+    `;
+
+    document.getElementById("content").innerHTML = html;
+}
+/* Logout */
+function logout() {
+    window.location.href = "login page.html";
+}
+
+/* Show Students */
+function showStudents() {
+    let students = JSON.parse(localStorage.getItem("students")) || [];
+
+    let html = "<h2>Students List</h2>";
+
+    if(students.length === 0){
+        html += "<p>No Students Yet</p>";
+    }
+
+    students.forEach(s => {
+        html += `<div class="card" style="background:#0984e3">${s}</div>`;
+    });
+
+    document.getElementById("content").innerHTML = html;
+}
+/* Show Quiz */
+function showQuiz() {
+    let html = `
+        <h2>Select Subject</h2>
+
+        <button class="quiz-btn" style="background:#ff7675" onclick="startQuiz('Knowledge')">Knowledge Test</button><br>
+        <button class="quiz-btn" style="background:#0984e3" onclick="startQuiz('Maths')">Maths</button><br>
+        <button class="quiz-btn" style="background:#00b894" onclick="startQuiz('DS')">Data Structure</button><br>
+        <button class="quiz-btn" style="background:#6c5ce7" onclick="startQuiz('DBMS')">DBMS</button>
+    `;
+    document.getElementById("content").innerHTML = html;
+}
+
+/* Quiz Data */
+let quizData = {
+
+    Knowledge: [
+        {q:"India ka capital?", o:["Mumbai","Delhi","Pune","Chennai"], a:"Delhi"},
+        {q:"Sun kis direction se ugta hai?", o:["West","East","North","South"], a:"East"},
+        {q:"Water formula?", o:["H2O","CO2","O2","NaCl"], a:"H2O"},
+        {q:"National animal?", o:["Lion","Tiger","Dog","Elephant"], a:"Tiger"},
+        {q:"Largest planet?", o:["Earth","Mars","Jupiter","Venus"], a:"Jupiter"},
+        {q:"5+5=?", o:["8","9","10","11"], a:"10"},
+        {q:"Rainbow colors?", o:["5","6","7","8"], a:"7"},
+        {q:"Human body bones?", o:["100","206","300","150"], a:"206"},
+        {q:"Gas used?", o:["O2","CO2","H2","N2"], a:"O2"},
+        {q:"Days in week?", o:["5","6","7","8"], a:"7"}
+    ],
+
+    Maths: [
+        {q:"2+3=?", o:["4","5","6","7"], a:"5"},
+        {q:"10-2=?", o:["6","7","8","9"], a:"8"},
+        {q:"5x2=?", o:["8","10","12","15"], a:"10"},
+        {q:"12/4=?", o:["2","3","4","5"], a:"3"},
+        {q:"Square of 4?", o:["8","12","16","20"], a:"16"},
+        {q:"Cube of 2?", o:["6","8","10","12"], a:"8"},
+        {q:"15+5=?", o:["18","19","20","21"], a:"20"},
+        {q:"9-3=?", o:["5","6","7","8"], a:"6"},
+        {q:"7x1=?", o:["6","7","8","9"], a:"7"},
+        {q:"20/5=?", o:["2","3","4","5"], a:"4"}
+    ],
+
+    DS: [
+        {q:"Stack follows?", o:["FIFO","LIFO","Random","None"], a:"LIFO"},
+        {q:"Queue follows?", o:["FIFO","LIFO","Stack","None"], a:"FIFO"},
+        {q:"Array index?", o:["0","1","2","-1"], a:"0"},
+        {q:"Linked list?", o:["Dynamic","Static","None","Both"], a:"Dynamic"},
+        {q:"Tree root?", o:["Top","Bottom","Middle","None"], a:"Top"},
+        {q:"Binary children?", o:["1","2","3","4"], a:"2"},
+        {q:"Stack op?", o:["Push","Pop","Both","None"], a:"Both"},
+        {q:"Queue remove?", o:["Front","Rear","Middle","None"], a:"Front"},
+        {q:"Graph nodes?", o:["Edges","Vertices","Links","Points"], a:"Vertices"},
+        {q:"Array type?", o:["Static","Dynamic","Both","None"], a:"Static"}
+    ],
+
+    DBMS: [
+        {q:"DBMS full form?", o:["Data Base Management System","Data Backup","None","Both"], a:"Data Base Management System"},
+        {q:"Primary key?", o:["Unique","Duplicate","Null","None"], a:"Unique"},
+        {q:"SQL stands for?", o:["Structured Query Language","Simple Query","None","Both"], a:"Structured Query Language"},
+        {q:"Rows called?", o:["Columns","Rows","Records","Fields"], a:"Records"},
+        {q:"Column called?", o:["Field","Row","Tuple","None"], a:"Field"},
+        {q:"Foreign key?", o:["Link table","Delete","Insert","None"], a:"Link table"},
+        {q:"DB example?", o:["MySQL","HTML","CSS","JS"], a:"MySQL"},
+        {q:"SELECT use?", o:["Insert","Delete","View","Update"], a:"View"},
+        {q:"DELETE use?", o:["Add","Remove","View","None"], a:"Remove"},
+        {q:"UPDATE use?", o:["Add","Modify","Delete","None"], a:"Modify"}
+    ]
+};
+let results = [];
+let i = 0, score = 0, selected = "", subject = "", currentQuiz = [];
+
+/* Start Quiz */
+function startQuiz(sub) {
+    subject = sub;
+    i = 0;
+    score = 0;
+    currentQuiz = quizData[sub];
+
+    document.querySelector(".sidebar").style.display = "none";
+    document.querySelector(".main").style.marginLeft = "0";
+    document.getElementById("title").style.display = "none";
+
+    showQ();
+}
+
+/* Show Question */
+function showQ() {
+    let q = currentQuiz[i];
+
+    let html = `
+    <div style="height:100vh;display:flex;justify-content:center;align-items:center;
+    background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
+    
+    <div style="background:rgba(255,255,255,0.1);padding:30px;border-radius:15px;width:400px;text-align:center;backdrop-filter:blur(10px);">
+    
+    <h2>${subject} Quiz</h2>
+    <h3>Question ${i+1}/10</h3>
+    <div style="margin:20px">${q.q}</div>
+    `;
+
+    q.o.forEach(opt => {
+        html += `<button class="opt" onclick="select(this,'${opt}')"
+        style="display:block;width:100%;margin:10px;padding:10px;border-radius:8px;border:none;">
+        ${opt}</button>`;
+    });
+
+    html += `<button onclick="nextQ()" style="margin-top:10px;padding:10px;background:#00cec9;color:white;border:none;border-radius:8px;">Next ➡</button></div></div>`;
+
+    document.getElementById("content").innerHTML = html;
+}
+
+/* Select */
+function select(btn,val) {
+    selected = val;
+
+    document.querySelectorAll(".opt").forEach(b=>{
+        b.style.background="white";
+        b.style.color="black";
+    });
+
+    btn.style.background="#00cec9";
+    btn.style.color="white";
+}
+
+/* Next */
+function nextQ() {
+    if(selected === currentQuiz[i].a) score += 2;
+
+    i++;
+    selected="";
+
+    if(i < currentQuiz.length) showQ();
+    else finish();
+}
+
+/* Finish */
+function finish() {
+    let correct = score/2;
+    let wrong = 10 - correct;
+
+    let name = prompt("Enter your name:");
+
+    results.push({name,subject,score,correct,wrong});
+
+    document.querySelector(".sidebar").style.display="block";
+    document.querySelector(".main").style.marginLeft="160px";
+    document.getElementById("title").style.display="block";
+
+    document.getElementById("content").innerHTML = `
+    <h2>Quiz Completed 🎉</h2>
+    <div class="card" style="background:#00b894">Correct: ${correct}</div>
+    <div class="card" style="background:#d63031">Wrong: ${wrong}</div>
+    <div class="card" style="background:#0984e3">Score: ${score}</div>
+    <button onclick="showQuiz()">Back</button>`;
+}
+
+/* Show Results */
+function showResult() {
+    let html = "<h2>All Results</h2>";
+
+    results.forEach(r=>{
+        html += `<div class="card" style="background:#6c5ce7">
+        Name: ${r.name}<br>
+        Subject: ${r.subject}<br>
+        Score: ${r.score}<br>
+        Correct: ${r.correct}<br>
+        Wrong: ${r.wrong}
+        </div>`;
+    });
+
+    document.getElementById("content").innerHTML = html;
+}
+function goAbout() {
+    window.location.href = "about.html";
+}
+/*LAST LINE*/
+showHome();
+
+</script>
+
+</body>
+</html>

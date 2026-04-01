@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>About Us - Quiz Competition System</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg,#667eea,#764ba2);
+            color: white;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0,0,0,0.6);
+            padding: 15px;
+            text-align: center;
+        }
+
+        .navbar a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Main Section */
+        .container {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .box {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 700px;
+            margin: auto;
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.6;
+        }
+
+        /* Cards */
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            margin: 15px;
+            border-radius: 10px;
+            width: 220px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 15px;
+            background: rgba(0,0,0,0.6);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+<button onclick="goBack()">Back to Home</button>
+
+<script>
+function goBack(){
+    window.location.href = "home.html";
+}
+</script>
+
+<!-- Main -->
+<div class="container">
+    
+    <div class="box">
+        <h1>About Quiz Competition System 🎯</h1>
+
+        <p>
+            Quiz Competition System is an interactive platform designed to test 
+            and improve students' knowledge in various subjects like Maths, 
+            Data Structure, DBMS, and General Knowledge.
+        </p>
+
+        <p>
+            Our system provides real-time quiz experience with instant results, 
+            helping students evaluate their performance and improve their skills.
+        </p>
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+
+        <div class="card">
+            📚<br>
+            Multiple Subjects
+        </div>
+
+        <div class="card">
+            ⏱<br>
+            Instant Results
+        </div>
+
+        <div class="card">
+            🎯<br>
+            Skill Improvement
+        </div>
+
+        <div class="card">
+            👨‍🎓<br>
+            Student Friendly
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    © 2026 Quiz Competition System | All Rights Reserved
+</div>
+
+</body>
+</html>
